@@ -54,6 +54,7 @@ Full project documentation lives in [`/docs`](./docs):
 - Business Problem and Scope
 - Stakeholders
 - Main Transaction
+- [Transaction Workflow](./docs/03-system-design/transaction-workflow.md)
 - User Stories and Acceptance Criteria
 - Business Rules and States
 - Team Charter
