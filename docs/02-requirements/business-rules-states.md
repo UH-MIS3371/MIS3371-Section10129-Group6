@@ -4,7 +4,7 @@
 
 - The PSID must be 7 digits.
 - The email must be a student email ending in @cougarnet.uh.edu.
-- The student's college must match the advisor's college/major.
+- The student's major must match the advisor's college/major.
 - The requested date must be after today (the day student fills out request).
 - The selected time must be within 15 minutes before college closing.
 - The selected time must be during the college’s business hours (9am to 5pm).
