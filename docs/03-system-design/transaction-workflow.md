@@ -61,7 +61,7 @@ are usable. Validation includes:
 
 If information is missing or a rule fails, the system shows an explanatory
 message and the student can correct the form. A failed submission is not saved
-and does not create a transaction ID or a `Rejected` transaction.
+and does not create a transaction ID or a persisted `Failed` transaction.
 
 ### Saving the request
 
@@ -111,5 +111,6 @@ The current persisted transaction status is:
   the appointment is approved, confirmed, or scheduled.
 
 Validation feedback and request retrieval are actions or outcomes, not
-persistent transaction states. The current prototype has no `Under Review`,
-`Approved`, `Rejected`, `Scheduled`, or `Completed` status.
+persistent saved statuses. A failed submission is an outcome and is not saved
+as a transaction. The current prototype has no `Under Review`, `Approved`,
+`Rejected`, `Scheduled`, or `Completed` saved status.

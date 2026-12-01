@@ -30,14 +30,15 @@ A request must pass all of these:
 - Advisor is available on the requested date
 - Selected time falls within the college's hours
 
-## Request Statuses
+## Request States
 
-| Status | Meaning |
-|---|---|
-| Submitted | Request received for an available advisor |
-| Processing | Request is being validated |
-| Completed | Appointment verified and scheduled |
-| Rejected / Failed | A business rule was not met |
+- **Draft:** Request is being prepared or corrected in the form; it is not saved.
+- **Submitted:** A valid request for an available advisor has been saved.
+- **Failed:** The request did not meet a business rule and was not saved.
+
+Form-validation errors keep the request in `Draft`. The loading message is not
+a state, and appointment verification/scheduling does not have a `Completed`
+state in the current workflow.
 
 ## Known Limitations
 

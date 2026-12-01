@@ -13,18 +13,17 @@ It answers:
 
 ```mermaid
 stateDiagram-v2
-    state "Rejected / Failed" as RejectedFailed
     [*] --> Draft: Begin request
     Draft --> Submitted: Valid request saved
-    Draft --> RejectedFailed: Business rules fail
+    Draft --> Failed: Business rules fail
 ```
 
 In this prototype, `Draft` describes the student's unsaved form preparation;
 it exists only in the browser and is not a persisted transaction. `Submitted`
-is the persisted status for a valid advising request. `Rejected / Failed` is
-the outcome when processing finds that the request does not meet the business
-rules. A form-validation failure does not change state; the student corrects
-the form while it remains in `Draft`.
+is the persisted status for a valid advising request. `Failed` describes a
+submission attempt that does not meet the business rules and is not saved. A
+form-validation failure does not change state; the student corrects the form
+while it remains in `Draft`.
 
 ---
 
@@ -32,9 +31,9 @@ the form while it remains in `Draft`.
 
 | State | Meaning | Typical entry event | Valid next state(s) |
 |---|---|---|---|
-| Draft | Student is preparing or correcting an unsaved advising request in the form. This is not a persisted transaction status. | Student begins the form. | Submitted when the request passes validation and is saved; Rejected / Failed when processing fails the business rules. |
+| Draft | Student is preparing or correcting an unsaved advising request in the form. This is not a persisted transaction status. | Student begins the form. | Submitted when the request passes validation and is saved; Failed when processing fails the business rules. |
 | Submitted | Valid advising request has been saved with a confirmation ID and submission timestamp. | API saves the valid request. | Terminal in the current prototype. |
-| Rejected / Failed | The submitted request failed the business rules during processing and was not saved. | Processing rejects the request. | Terminal in the current prototype. |
+| Failed | The submission attempt failed the business rules and was not saved. | Processing fails the request. | Terminal in the current prototype. |
 
 A successful `Submitted` request is not necessarily an approved or scheduled
 appointment.
